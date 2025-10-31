@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>編集: {{ person['名字'] }} {{ person['名前'] }} </h1>
+
+<form method="post" action="{{ url_for('edit', id_=person['アイドル_id']) }}">
+  <label>名字:
+    <input type="text" name="名字" value="{{ person['名字'] }}" required>
+  </label>
+
+  <label>名前:
+    <input type="text" name="名前" value="{{ person['名前'] }}" required>
+  </label>
+
+  <label>所属:
+    <select name="所属_id" required>
+      {% for o in 所属 %}
+        <option value="{{ o['所属_id'] }}"
+          {% if o['所属_id'] == person['所属_id'] %}selected{% endif %}>
+          {{ o['事務所'] }}{% if o['グループ'] %} / {{ o['グループ'] }}{% endif %}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>出身地:
+    <select name="出身_id" required>
+      {% for h in 出身 %}
+        <option value="{{ h['出身_id'] }}"
+          {% if h['出身_id'] == person['出身_id'] %}selected{% endif %}>
+          {{ h['出身地'] }}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>血液型:
+    <select name="血液型_id">
+      <option value="" {% if not person['血液型_id'] %}selected{% endif %}>未設定（NA）</option>
+      {% for b in 血液型 %}
+        <option value="{{ b['血液型_id'] }}"
+          {% if b['血液型_id'] == person['血液型_id'] %}selected{% endif %}>
+          {{ b['血液型'] }}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>誕生日:
+    <input type="date" name="誕生日" value="{{ person['誕生日'] or '' }}">
+  </label>
+
+  <label>入所日:
+    <input type="date" name="入所日" value="{{ person['入所日'] or '' }}">
+  </label>
+
+  <label>身長（cm）:
+    <input type="number" name="身長" value="{{ person['身長'] or '' }}" min="120" max="230">
+  </label>
+
+  <input type="submit" value="更新" class="btn">
+</form>
+{% endblock %}

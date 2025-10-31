@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>新規追加</h1>
+
+<form method="post" action="{{ url_for('add') }}">
+  <label>名字 <input type="text" name="名字" required></label>
+  <label>名前 <input type="text" name="名前" required></label>
+
+  <label>所属
+    <select name="所属_id" required>
+      {% for o in 所属 %}
+        <option value="{{ o['所属_id'] }}">{{ o['事務所'] }}{% if o['グループ'] %} / {{ o['グループ'] }}{% endif %}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>出身地
+    <select name="出身_id" required>
+      {% for h in 出身 %}
+        <option value="{{ h['出身_id'] }}">{{ h['出身地'] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>血液型
+    <select name="血液型_id">
+      <option value="">未設定（NA）</option>
+      {% for b in 血液型 %}
+        <option value="{{ b['血液型_id'] }}">{{ b['血液型'] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  
+
+  <label>誕生日（YYYY-MM-DD）<input type="text" name="誕生日" required></label>
+  <label>入所日（YYYY-MM-DD）<input type="text" name="入所日"></label>
+  <label>身長（cm）<input type="number" name="身長" min="120" max="230"></label>
+
+  <input type="submit" value="保存" class="btn">
+</form>
+{% endblock %}

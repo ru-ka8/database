@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<input id="q" placeholder="名前/出身/グループでフィルタ" style="width:280px;padding:6px">
+<script>
+  const q = document.getElementById('q');
+  q.addEventListener('input', ()=>{
+    const term = q.value.toLowerCase();
+    document.querySelectorAll('tbody tr').forEach(tr=>{
+      tr.style.display = tr.innerText.toLowerCase().includes(term) ? '' : 'none';
+    });
+  });
+</script>
+
+<h1>アイドル一覧</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>名前</th>
+      <th>事務所/グループ</th>
+      <th>出身地</th>
+      <th>血液型</th>
+      <th>誕生日</th>
+      <th>入所日</th>
+      <th>身長</th>
+      <th>編集</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r['アイドル_id'] }}</td>
+      <td>{{ r['名字'] }} {{ r['名前'] }}</td>
+      <td>{{ r['事務所'] }}{% if r['グループ'] %} / {{ r['グループ'] }}{% endif %}</td>
+      <td>{{ r['出身地'] }}</td>
+      <td>{{ r['血液型'] or 'NA' }}</td>
+      <td>{{ r['誕生日'] or '' }}</td>
+      <td>{{ r['入所日'] or '' }}</td>
+      <td>{{ r['身長'] or '' }}</td>
+      <td>
+        <a href="{{ url_for('edit', id_=r['アイドル_id']) }}">Edit</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if not people %}
+<p>新規追加<a href="{{ url_for('add') }}">Add one!</a></p>
+{% endif %}
+
+{% endblock %}

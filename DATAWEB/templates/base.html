@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japanese Idol Database</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0a1230;      /* 背景 */
+            --ink:#f6f7fb;     /* 文字色 */
+            --muted:#ff9fc8;   /* 見出し/リンク */
+            --line:#223056;    /* 罫線 */
+            --brand:#ff77b4;   /* ボタン */
+        }
+        body{
+            font-family:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+            margin:20px; color:var(--ink); background:var(--bg);
+        }
+        nav a{ margin-right:15px; text-decoration:none; color:var(--muted); }
+        nav a:hover{ color:#fff; background:rgba(255,159,200,.15); }
+        h1{ color:var(--muted); }
+
+        a, a:visited{ color: var(--muted); }  /* visitedでも紫にならない */
+        a:hover{ color:#fff; }
+
+        table{ width:100%; border-collapse:collapse; margin-top:20px; }
+        th,td{ padding:8px; text-align:left; border:1px solid var(--line); }
+        th{ background:#0d1b3d; color:var(--ink); }
+
+        .btn, form input[type="submit"]{
+            padding:10px 14px; margin-top:14px; display:inline-block;
+            background:var(--brand); color:#fff; border:none; cursor:pointer; border-radius:8px;
+        }
+        .btn-red{ background:#f44336; }
+        form label{ display:block; margin-top:10px; }
+        form input[type="text"], form input[type="number"], form select{
+            width:300px; max-width:100%; padding:8px; margin-top:5px;
+            background:#0f1836; color:var(--ink); border:1px solid var(--line); border-radius:8px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('add') }}">Add New Person</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
